@@ -35,7 +35,6 @@ son réseau à lui.
 
 - [**choix.md**](docs/choix.md) : ce que j'ai retenu, ce que j'ai écarté, et pourquoi.
 - [**pannes.md**](docs/pannes.md) : quatre pannes, et comment je les ai trouvées.
-- [**cours.pdf**](docs/cours.pdf) : le cours illustré de 40 pages, commande par commande.
 
 ## Limites
 
