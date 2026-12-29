@@ -1,0 +1,13 @@
+#!/bin/bash
+# /etc/yunohost/hooks.d/conf_regen/90-ssh_2fa
+# YunoHost réécrit sshd_config : ce hook remet la règle à chaque fois.
+# La ligne vide avant « Match » est indispensable.
+[[ "$1" == "pre" ]] || exit 0
+conf="$4/../ssh/etc/ssh/sshd_config"
+[[ -f "$conf" ]] || exit 0
+cat >> "$conf" <<'EOF'
+
+Match Group admins,root
+    KbdInteractiveAuthentication yes
+    AuthenticationMethods keyboard-interactive
+EOF

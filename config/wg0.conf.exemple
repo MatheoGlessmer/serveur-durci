@@ -1,0 +1,10 @@
+# Serveur : /etc/wireguard/wg0.conf
+[Interface]
+Address = 10.42.0.1/24
+ListenPort = 51820
+PrivateKey = CLE_PRIVEE_DU_SERVEUR
+
+# Un bloc par appareil : le supprimer retire l'accès à lui seul.
+[Peer]
+PublicKey = CLE_PUBLIQUE_DU_PC
+AllowedIPs = 10.42.0.2/32

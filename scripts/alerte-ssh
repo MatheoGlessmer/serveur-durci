@@ -1,0 +1,14 @@
+#!/bin/bash
+# Prévient à chaque connexion SSH réussie (appelé par PAM, voir config/pam-sshd.exemple).
+[ "$PAM_TYPE" = open_session ] || exit 0
+sujet=$(cat /etc/alerte-ssh.sujet) || exit 0
+case "$PAM_RHOST" in
+    10.42.0.*)  origine="par le VPN";             priorite=default ;;
+    192.168.*)  origine="depuis le reseau local"; priorite=default ;;
+    *)          origine="ORIGINE INCONNUE";       priorite=urgent ;;
+esac
+# En arrière-plan : la connexion n'attend jamais l'envoi.
+curl -s -m 10 -H "Title: Serveur" -H "Priority: $priorite" \
+    -d "$PAM_USER : connexion SSH $origine, $(date +%H:%M)" \
+    "https://ntfy.sh/$sujet" >/dev/null 2>&1 &
+exit 0

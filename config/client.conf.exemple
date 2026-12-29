@@ -1,0 +1,11 @@
+# PC : /etc/wireguard/serveur.conf
+[Interface]
+Address = 10.42.0.2/32
+PrivateKey = CLE_PRIVEE_DU_PC
+
+[Peer]
+PublicKey = CLE_PUBLIQUE_DU_SERVEUR
+Endpoint = ADRESSE_DU_SERVEUR:51820
+# Seul le serveur passe par le tunnel, pas le réseau de l'hôte.
+AllowedIPs = 10.42.0.1/32
+PersistentKeepalive = 25

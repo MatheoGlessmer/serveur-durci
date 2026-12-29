@@ -1,0 +1,2 @@
+# /etc/cron.d/etat-machine
+0 19 * * * root /usr/local/bin/etat-machine

@@ -1,0 +1,6 @@
+# Aucun secret dans ce dépôt
+*.key
+*.sujet
+wg*.conf
+serveur.conf
+.google_authenticator

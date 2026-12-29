@@ -1,0 +1,9 @@
+# Lignes ajoutées à /etc/pam.d/sshd (le reste du fichier est celui de Debian)
+
+@include common-auth
+# Le code du téléphone est exigé de root et du groupe admins, pas des autres comptes.
+auth [success=1 default=ignore] pam_succeed_if.so quiet uid ne 0 user notingroup admins
+auth required pam_google_authenticator.so
+
+# En fin de fichier : « optional », une alerte en panne ne ferme jamais la porte.
+session optional pam_exec.so /usr/local/bin/alerte-ssh

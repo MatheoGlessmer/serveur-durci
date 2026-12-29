@@ -1,0 +1,2 @@
+# /etc/sysctl.d/90-ipv6-off.conf (enp3s0 : nom de la carte réseau)
+net.ipv6.conf.enp3s0.disable_ipv6 = 1
